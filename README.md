@@ -207,3 +207,7 @@ Utile pour l'authentification **entre services backend**.
 Part 2 : Sécuriser une architecture  micro-service Spring Angular avec Keycloak :
 1st test
 ![img_20.png](img_20.png)
+
+angular:
+navbar:
+![img_21.png](img_21.png)
