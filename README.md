@@ -218,3 +218,6 @@ navbar:
 
 listes des produits
 ![img_24.png](img_24.png)
+
+test with keycloak auth
+![img_25.png](img_25.png)
