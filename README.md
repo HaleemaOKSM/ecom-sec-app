@@ -211,3 +211,7 @@ Part 2 : Sécuriser une architecture  micro-service Spring Angular avec Keycloak
 angular:
 navbar:
 ![img_21.png](img_21.png)
+
+1er test (navbar + components):
+![img_22.png](img_22.png)
+![img_23.png](img_23.png)
