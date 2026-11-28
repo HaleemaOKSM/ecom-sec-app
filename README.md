@@ -215,3 +215,6 @@ navbar:
 1er test (navbar + components):
 ![img_22.png](img_22.png)
 ![img_23.png](img_23.png)
+
+listes des produits
+![img_24.png](img_24.png)
