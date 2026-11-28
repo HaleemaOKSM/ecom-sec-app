@@ -221,3 +221,9 @@ listes des produits
 
 test with keycloak auth
 ![img_25.png](img_25.png)
+
+test endpoint /auth
+![img_26.png](img_26.png)
+
+JwtAuthConverter test
+![img_27.png](img_27.png)
