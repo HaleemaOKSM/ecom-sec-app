@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import {Component, OnInit} from '@angular/core';
+import {HttpClient} from '@angular/common/http';
 
 @Component({
   selector: 'app-products',
@@ -6,4 +7,13 @@ import { Component } from '@angular/core';
   templateUrl: './products.html',
   styleUrl: './products.css',
 })
-export class Products {}
+export class Products implements OnInit {
+  public products: any;
+  constructor(private http: HttpClient) {}
+  ngOnInit() {
+    this.http.get("http://localhost:8087/api/products").subscribe({
+      next: data => this.products = data,
+      error: err => console.log(err)
+    });
+  }
+}
