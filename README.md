@@ -204,33 +204,50 @@ Utile pour l'authentification **entre services backend**.
 ![img_19.png](img_19.png)
 ---
 
-Part 2 : Sécuriser une architecture  micro-service Spring Angular avec Keycloak :
-1st test
+# Part 2 : Sécuriser une architecture micro-service Spring / Angular avec Keycloak
+
+## 1. Backend Spring Boot (`inventory-service`)
+
+### 1er test
 ![img_20.png](img_20.png)
 
-angular:
-navbar:
+## 2. Frontend Angular
+
+### Navbar
 ![img_21.png](img_21.png)
 
-1er test (navbar + components):
+### 1er test (navbar + components)
 ![img_22.png](img_22.png)
 ![img_23.png](img_23.png)
 
-listes des produits
+### Liste des produits
 ![img_24.png](img_24.png)
 
-test with keycloak auth
+## 3. Keycloak
+
+### Test avec authentification Keycloak
 ![img_25.png](img_25.png)
 
-test endpoint /auth
+### Test de l'endpoint `/auth`
 ![img_26.png](img_26.png)
 
-JwtAuthConverter test
+### Test du `JwtAuthConverter`
 ![img_27.png](img_27.png)
 
-test angular + keycloak
+## 4. Angular + Keycloak
+
+### Test de l'intégration
 ![img_28.png](img_28.png)
 ![img_29.png](img_29.png)
 
-login
+### Login
 ![img_30.png](img_30.png)
+
+### Modification des paramètres de login dans Keycloak
+![img_31.png](img_31.png)
+![img_32.png](img_32.png)
+![img_33.png](img_33.png)
+
+
+
+
