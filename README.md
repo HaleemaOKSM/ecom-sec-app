@@ -248,6 +248,6 @@ Utile pour l'authentification **entre services backend**.
 ![img_32.png](img_32.png)
 ![img_33.png](img_33.png)
 
-
+Part 3 : order-service
 
 
