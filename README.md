@@ -247,11 +247,21 @@ Utile pour l'authentification **entre services backend**.
 ![img_31.png](img_31.png)
 ![img_32.png](img_32.png)
 ![img_33.png](img_33.png)
+# Part 3 : order-service + communication sécurisée entre microservices
 
-Part 3 : order-service
-1er test (h2-console)
+Création d'un second microservice `order-service` (port 8088), sécurisé avec OAuth2 Resource Server (JWT Keycloak). Il communique avec `inventory-service` via **OpenFeign**, en propageant le JWT de l'utilisateur grâce à un `RequestInterceptor`.
+
+## 1. Test de la base de données (h2-console)
 ![img_34.png](img_34.png)
 
-get orders
+## 2. Endpoint `GET /api/orders`
 ![img_35.png](img_35.png)
 
+## 3. Liste des commandes dans Angular
+![img_36.png](img_36.png)
+
+## 4. Ajout du bouton Details
+![img_37.png](img_37.png)
+
+## 5. Détails d'une commande
+![img_38.png](img_38.png)
