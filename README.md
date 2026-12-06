@@ -249,5 +249,6 @@ Utile pour l'authentification **entre services backend**.
 ![img_33.png](img_33.png)
 
 Part 3 : order-service
-
+1er test (h2-console)
+![img_34.png](img_34.png)
 
