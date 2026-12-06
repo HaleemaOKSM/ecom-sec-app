@@ -16,29 +16,50 @@ import java.util.List;
 @Configuration
 @EnableWebSecurity
 public class SecurityConfig {
+
     @Bean
-    public SecurityFilterChain securityFilterChain(HttpSecurity http, JwtAuthConverter jwtAuthConverter) throws Exception {
+    public SecurityFilterChain securityFilterChain(
+            HttpSecurity http,
+            JwtAuthConverter jwtAuthConverter) throws Exception {
+
         return http
                 .cors(Customizer.withDefaults())
-                .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+
+                .sessionManagement(s -> s.sessionCreationPolicy(
+                        SessionCreationPolicy.STATELESS))
+
                 .csrf(csrf -> csrf.disable())
-                .headers(h -> h.frameOptions(f -> f.disable()))   // pour la console H2
-                .authorizeHttpRequests(ar -> ar.requestMatchers( "/h2-console/**","/api/orders/**").permitAll())
-//                .authorizeHttpRequests(ar -> ar.requestMatchers( "/api/orders/**").hasAuthority("ADMIN"))
-                .oauth2ResourceServer(o -> o.jwt(j -> j.jwtAuthenticationConverter(jwtAuthConverter)))
-                .authorizeHttpRequests(ar -> ar.anyRequest().authenticated())
+
+                .headers(h -> h.frameOptions(f -> f.sameOrigin()))
+
+                .authorizeHttpRequests(ar -> ar
+                        .requestMatchers("/h2-console/**").permitAll()
+                        .requestMatchers("/api/orders/**").authenticated()
+                        .anyRequest().authenticated()
+                )
+
+                .oauth2ResourceServer(o -> o.jwt(
+                        j -> j.jwtAuthenticationConverter(jwtAuthConverter)
+                ))
+
                 .build();
     }
 
     @Bean
     CorsConfigurationSource corsConfigurationSource() {
+
         CorsConfiguration c = new CorsConfiguration();
-        c.setAllowedOrigins(List.of("*"));
+
+        c.setAllowedOrigins(List.of("http://localhost:4200"));
         c.setAllowedMethods(List.of("*"));
         c.setAllowedHeaders(List.of("*"));
         c.setExposedHeaders(List.of("*"));
-        UrlBasedCorsConfigurationSource s = new UrlBasedCorsConfigurationSource();
+
+        UrlBasedCorsConfigurationSource s =
+                new UrlBasedCorsConfigurationSource();
+
         s.registerCorsConfiguration("/**", c);
+
         return s;
     }
 }

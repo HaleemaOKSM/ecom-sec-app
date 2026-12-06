@@ -3,8 +3,10 @@ package halima.idouaksim.orderservice;
 import halima.idouaksim.orderservice.entities.Order;
 import halima.idouaksim.orderservice.entities.OrderState;
 import halima.idouaksim.orderservice.entities.ProductItem;
+import halima.idouaksim.orderservice.model.Product;
 import halima.idouaksim.orderservice.repositories.OrderRepository;
 import halima.idouaksim.orderservice.repositories.ProductItemRepository;
+import halima.idouaksim.orderservice.restClients.InventoryRestClient;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -25,21 +27,36 @@ public class OrderServiceApplication {
 	}
 
 	@Bean
-	CommandLineRunner start(OrderRepository orderRepository, ProductItemRepository productItemRepository) {
+	CommandLineRunner start(
+			OrderRepository orderRepository,
+			ProductItemRepository productItemRepository,
+			InventoryRestClient inventoryRestClient) {
+
 		return args -> {
-			List<String> productIds = List.of("P01", "P02", "P03");
+
+			// Avoid generating orders on every restart
+			if (orderRepository.count() > 0) return;
+
+			// Fetch products from Inventory-Service
+			List<Product> products = inventoryRestClient.getAllProducts();
+
+			Random random = new Random();
+
 			for (int i = 0; i < 4; i++) {
+
 				Order order = orderRepository.save(Order.builder()
 						.id(UUID.randomUUID().toString())
 						.date(LocalDate.now())
 						.state(OrderState.PENDING)
 						.build());
-				productIds.forEach(pId -> productItemRepository.save(ProductItem.builder()
-						.productId(pId)
-						.order(order)
-						.quantity(new Random().nextInt(20) + 1)
-						.price(Math.random() * 6000 + 1000)
-						.build()));
+
+				products.forEach(product ->
+						productItemRepository.save(ProductItem.builder()
+								.productId(product.getId())
+								.order(order)
+								.quantity(random.nextInt(20) + 1)
+								.price(product.getPrice())
+								.build()));
 			}
 		};
 	}

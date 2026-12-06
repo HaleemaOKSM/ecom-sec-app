@@ -252,3 +252,6 @@ Part 3 : order-service
 1er test (h2-console)
 ![img_34.png](img_34.png)
 
+get orders
+![img_35.png](img_35.png)
+
